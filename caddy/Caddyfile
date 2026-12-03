@@ -26,3 +26,7 @@ z2m.{$DOMAIN} {
 frosthaven-deck-builder.{$DOMAIN} {
 	reverse_proxy 127.0.0.1:8080
 }
+
+total-recall.{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8000
+}
