@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/home-assistant:2026.7.0
+FROM ghcr.io/home-assistant/home-assistant:2026.12.2
 
 ARG ADAPTIVE_LIGHTING_VERSION=1.30.1
 
