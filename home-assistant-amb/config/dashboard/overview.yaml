@@ -114,8 +114,11 @@ views:
               action: toggle
           - type: tile
             entity: input_boolean.holiday_mode
-            tap_action:
+            tap_action: &holiday_mode_toggle
               action: toggle
+              confirmation:
+                text: Are you sure you want to toggle Holiday Mode?
+            icon_tap_action: *holiday_mode_toggle
 
           - type: heading
             heading: Lights
