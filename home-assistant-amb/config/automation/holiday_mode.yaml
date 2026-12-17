@@ -1,0 +1,181 @@
+- alias: "Holiday mode: on"
+  id: holiday-mode-on
+  trigger:
+    - platform: state
+      entity_id: input_boolean.holiday_mode
+      to: "on"
+    - platform: homeassistant
+      event: start  # re-apply after restart or power outage
+  condition:
+    - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "on"
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.wake_up_light_kids_enabled
+    - service: switch.turn_off
+      target:
+        entity_id:
+          - switch.plug_quooker_and_dishwasher
+          - switch.plug_entertainment
+          - switch.plug_workstation
+          - switch.plug_washing_machine
+          - switch.plug_dryer
+          - switch.plug_garden_lights
+    - service: climate.set_temperature
+      data:
+        temperature: 16
+      target:
+        entity_id:
+          - climate.living
+          - climate.bedroom_jc
+          - climate.study
+  mode: single
+
+- alias: "Holiday mode: off"
+  id: holiday-mode-off
+  trigger:
+    - platform: state
+      entity_id: input_boolean.holiday_mode
+      to: "off"
+  action:
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.wake_up_light_kids_enabled
+    - service: switch.turn_on
+      target:
+        entity_id:
+          - switch.plug_quooker_and_dishwasher
+          - switch.plug_entertainment
+          - switch.plug_workstation
+          - switch.plug_washing_machine
+          - switch.plug_dryer
+    - choose:
+        - conditions:
+            - condition: time
+              after: "06:00:00"
+              before: "21:00:00"
+          sequence:
+            - service: climate.set_temperature
+              data:
+                temperature: 20
+              target:
+                entity_id: climate.living
+      default:
+        - service: climate.set_temperature
+          data:
+            temperature: 19
+          target:
+            entity_id: climate.living
+  mode: single
+
+- alias: "Holiday mode: lights on"
+  id: holiday-mode-lights-on
+  trigger:
+    - platform: time
+      # 07:00:30 avoids racing with sleep-mode-scheduled-off (07:00:00)
+      at: "07:00:30"
+      id: morning
+    - platform: sun
+      event: sunset
+      id: evening
+  condition:
+    - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "on"
+    - condition: or
+      conditions:
+        - condition: and
+          conditions:
+            - condition: trigger
+              id: morning
+            - condition: state
+              entity_id: sun.sun
+              state: "below_horizon"
+        - condition: and
+          conditions:
+            - condition: trigger
+              id: evening
+            # Guard against midsummer sunset occurring after 22:00
+            - condition: time
+              before: "22:00:00"
+  action:
+    - service: light.turn_on
+      data:
+        transition: 1
+      target:
+        entity_id:
+          - light.light_dining_table
+          - light.light_group_living_spot_always
+          - light.light_group_living_spot_dark_outside
+    - service: light.turn_on
+      data:
+        # Transition seems buggy
+        transition: 0
+      target:
+        entity_id: light.light_living_white_cabinet
+    - service: script.turn_on_light_kitchen_middle_dimmed
+    - service: script.turn_on_light_kitchen_countertop_dimmed
+  mode: restart
+
+- alias: "Holiday mode: lights off"
+  id: holiday-mode-lights-off
+  trigger:
+    - platform: sun
+      event: sunrise
+    - platform: time
+      at: "22:00:00"
+  condition:
+    - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "on"
+  action:
+    - service: light.turn_off
+      data:
+        transition: 8
+      target:
+        entity_id:
+          - light.light_dining_table
+          - light.light_group_living_spot_always
+          - light.light_group_living_spot_dark_outside
+    - service: light.turn_off
+      data:
+        transition: 0
+      target:
+        entity_id: light.light_living_white_cabinet
+    # Short delay to prevent flooding the Zigbee network
+    - delay: "00:00:02"
+    - service: light.turn_off
+      data:
+        transition: 10
+      target:
+        entity_id:
+          - light.light_group_kitchen_middle
+          - light.light_group_kitchen_countertop
+  mode: restart
+
+- alias: "Holiday mode: presence notification"
+  id: holiday-mode-presence-notification
+  trigger:
+    - platform: state
+      entity_id:
+        - binary_sensor.presence_ground_floor
+        - binary_sensor.presence_first_floor
+        - binary_sensor.presence_second_floor
+      from:
+        - "on"
+        - "off"
+      to:
+        - "on"
+        - "off"
+  condition:
+    - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "on"
+  action:
+    - service: notify.mobile_app_j16
+      data:
+        title: "{{ '🚨 Presence detected' if trigger.to_state.state == 'on' else '✅ Presence cleared' }} (Holiday mode)"
+        message: "{{ trigger.to_state.name }} is now {{ 'occupied' if trigger.to_state.state == 'on' else 'clear' }}."
+  mode: parallel

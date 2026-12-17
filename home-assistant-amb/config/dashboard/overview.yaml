@@ -104,14 +104,28 @@ views:
             heading: House scenes
             heading_style: title
             icon: mdi:palette
-          - type: tile
-            entity: input_boolean.sleep_mode
-            tap_action:
-              action: toggle
-          - type: tile
-            entity: input_boolean.sleep_mode_kids
-            tap_action:
-              action: toggle
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                name: Sleep Mode
+                entity: input_boolean.sleep_mode
+                tap_action:
+                  action: toggle
+              - type: tile
+                name: Kids Sleep Mode
+                entity: input_boolean.sleep_mode_kids
+                tap_action:
+                  action: toggle
+              - type: tile
+                name: Holiday Mode
+                entity: input_boolean.holiday_mode
+                tap_action: &holiday_mode_toggle
+                  action: toggle
+                  confirmation:
+                    text: >-
+                      Are you sure you want to toggle Holiday Mode?
+                      Turning it on cuts power to the smart plugs and any devices behind them (workstation, entertainment, appliances).
+                icon_tap_action: *holiday_mode_toggle
 
           - type: heading
             heading: Lights
