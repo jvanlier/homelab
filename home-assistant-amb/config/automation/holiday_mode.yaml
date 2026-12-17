@@ -17,9 +17,10 @@
     - service: switch.turn_off
       target:
         entity_id:
-          - switch.plug_quooker_and_dishwasher
+          # TODO: uncomment after testing
+          # - switch.plug_quooker_and_dishwasher
           - switch.plug_entertainment
-          - switch.plug_workstation
+          # - switch.plug_workstation
           - switch.plug_washing_machine
           - switch.plug_dryer
           - switch.plug_garden_lights
