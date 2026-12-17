@@ -117,7 +117,9 @@ views:
             tap_action: &holiday_mode_toggle
               action: toggle
               confirmation:
-                text: Are you sure you want to toggle Holiday Mode?
+                text: >-
+                  Are you sure you want to toggle Holiday Mode?
+                  Turning it on cuts power to the smart plugs and any devices behind them (workstation, entertainment, appliances).
             icon_tap_action: *holiday_mode_toggle
 
           - type: heading
