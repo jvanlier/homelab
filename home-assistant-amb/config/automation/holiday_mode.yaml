@@ -6,11 +6,18 @@
       to: "on"
     - platform: homeassistant
       event: start  # re-apply after restart or power outage
+      id: start
   condition:
     - condition: state
       entity_id: input_boolean.holiday_mode
       state: "on"
   action:
+    - if:
+        - condition: trigger
+          id: start
+      then:
+        # Wait for MQTT / Zigbee2MQTT devices to come online after a restart or outage
+        - delay: "00:02:00"
     - service: input_boolean.turn_off
       target:
         entity_id: input_boolean.wake_up_light_kids_enabled
@@ -98,7 +105,7 @@
           conditions:
             - condition: trigger
               id: evening
-            # Guard against midsummer sunset occurring after 22:00
+            # Guard against evening trigger occurring after 22:00
             - condition: time
               before: "22:00:00"
   action:
