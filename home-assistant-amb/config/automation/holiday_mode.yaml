@@ -4,6 +4,12 @@
     - platform: state
       entity_id: input_boolean.holiday_mode
       to: "on"
+    - platform: homeassistant
+      event: start  # re-apply after restart or power outage
+  condition:
+    - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "on"
   action:
     - service: input_boolean.turn_off
       target:
@@ -68,7 +74,8 @@
   id: holiday-mode-lights-on
   trigger:
     - platform: time
-      at: "07:00:00"
+      # 07:00:30 avoids racing with sleep-mode-scheduled-off (07:00:00)
+      at: "07:00:30"
       id: morning
     - platform: sun
       event: sunset
@@ -169,12 +176,6 @@
   action:
     - service: notify.mobile_app_j16
       data:
-        title: >-
-          {% if trigger.to_state.state == 'on' %}
-            🚨 Presence detected (Holiday mode)
-          {% else %}
-            ✅ Presence cleared (Holiday mode)
-          {% endif %}
-        message: >-
-          {{ trigger.to_state.name }} is now {{ 'occupied' if trigger.to_state.state == 'on' else 'clear' }}.
+        title: "{{ '🚨 Presence detected' if trigger.to_state.state == 'on' else '✅ Presence cleared' }} (Holiday mode)"
+        message: "{{ trigger.to_state.name }} is now {{ 'occupied' if trigger.to_state.state == 'on' else 'clear' }}."
   mode: parallel

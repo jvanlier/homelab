@@ -24,7 +24,6 @@ disco_living:
 wake_up_light_kids_enabled:
   name: Wake Up Light Kids Enabled
   icon: mdi:alarm-check
-  initial: true
 
 wake_up_lights_kids_cycle_in_progress:
   name: Wake Up Lights Kids Cycle In Progress
