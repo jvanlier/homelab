@@ -112,6 +112,10 @@ views:
             entity: input_boolean.sleep_mode_kids
             tap_action:
               action: toggle
+          - type: tile
+            entity: input_boolean.holiday_mode
+            tap_action:
+              action: toggle
 
           - type: heading
             heading: Lights

@@ -23,6 +23,9 @@
         date: "{{ (now().date() - timedelta(days=1)) | string }}"
     - choose:
         - conditions:
+            - condition: state
+              entity_id: input_boolean.holiday_mode
+              state: "off"
             - condition: template
               value_template: "{{ forecast_max | float(none) is not none and forecast_max | float > 25 }}"
           sequence:

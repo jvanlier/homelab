@@ -8,6 +8,9 @@ sleep_mode:
 sleep_mode_kids:
   name: Sleep Mode Kids
   icon: mdi:sleep
+holiday_mode:
+  name: Holiday Mode
+  icon: mdi:beach
 
 disco_olivier:
   name: Disco Olivier

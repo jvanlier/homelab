@@ -20,6 +20,9 @@
       to: home
   condition:
     - condition: state
+      entity_id: input_boolean.holiday_mode
+      state: "off"
+    - condition: state
       entity_id: binary_sensor.presence_ground_floor
       state: "on"
     - condition: state
