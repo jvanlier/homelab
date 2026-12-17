@@ -109,12 +109,6 @@
           - light.light_dining_table
           - light.light_group_living_spot_always
           - light.light_group_living_spot_dark_outside
-    - service: light.turn_on
-      data:
-        # Transition seems buggy
-        transition: 0
-      target:
-        entity_id: light.light_living_white_cabinet
     - service: script.turn_on_light_kitchen_middle_dimmed
     - service: script.turn_on_light_kitchen_countertop_dimmed
   mode: restart
@@ -139,11 +133,6 @@
           - light.light_dining_table
           - light.light_group_living_spot_always
           - light.light_group_living_spot_dark_outside
-    - service: light.turn_off
-      data:
-        transition: 0
-      target:
-        entity_id: light.light_living_white_cabinet
     # Short delay to prevent flooding the Zigbee network
     - delay: "00:00:02"
     - service: light.turn_off
