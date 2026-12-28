@@ -77,6 +77,11 @@
             entity_id: climate.living
   mode: single
 
+# Note: existing motion/presence-activated light automations are intentionally
+# left active during Holiday Mode for simplicity. If someone visits (e.g. a
+# neighbor watering plants) while scheduled lights are on, presence clearing
+# after they leave may turn those lights off early. Accepted tradeoff since
+# visits are infrequent and not worth the extra complexity to guard against.
 - alias: "Holiday mode: lights on"
   id: holiday-mode-lights-on
   trigger:
