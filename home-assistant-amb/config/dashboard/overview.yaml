@@ -122,19 +122,9 @@ views:
                 tap_action: &holiday_mode_toggle
                   action: toggle
                   confirmation:
-                    text: |-
-                      Toggle Holiday Mode?
-
-                      Turning ON:
-                      • Cuts power to smart plugs (workstation, entertainment, quooker/dishwasher, washing machine, dryer, garden lights)
-                      • Sets heating to 16°C
-                      • Disables kids' wake-up lights
-                      • Schedules living/kitchen lights & enables presence alerts
-
-                      Turning OFF:
-                      • Restores indoor smart plugs
-                      • Re-enables kids' wake-up lights
-                      • Restores living room heating (20°C day / 19°C night)
+                    text: >-
+                      ON: cuts smart plugs (workstation, appliances, entertainment, garden), sets heating to 16°C, disables kids' wake-up lights, schedules indoor lights & presence alerts.
+                      — OFF: restores indoor plugs, wake-up lights, and living room heating (20°C/19°C).
                 icon_tap_action: *holiday_mode_toggle
 
           - type: heading
