@@ -37,6 +37,10 @@ trigger:
     entity_id: !input temperature_sensor
     below: !input threshold
     for: "00:30:00"
+condition:
+  - condition: state
+    entity_id: input_boolean.holiday_mode
+    state: "off"
 variables:
   sensor: !input temperature_sensor
   threshold: !input threshold

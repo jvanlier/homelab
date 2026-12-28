@@ -7,7 +7,6 @@
       room_name: "Living"
       # Thermostat should turn on below 19 at night / when no-one's home.
       # So if we're <= 18.5, something may be wrong.
-      # Although we could be on holiday and have set the thermostat lower manually...
       threshold: 18.5
 
 - alias: "Heating needed alert - Laundry"
