@@ -123,8 +123,9 @@ views:
                   action: toggle
                   confirmation:
                     text: >-
-                      Are you sure you want to toggle Holiday Mode?
-                      Turning it on cuts power to the smart plugs and any devices behind them (workstation, entertainment, appliances).
+                      Toggle Holiday Mode?
+                      When turning ON: cuts power to smart plugs (workstation, entertainment, quooker/dishwasher, washing machine, dryer, garden lights), sets heating to 16°C, disables kids' wake-up lights, schedules living/kitchen lights, and enables floor presence alerts.
+                      When turning OFF: restores indoor smart plugs, re-enables kids' wake-up lights, and restores living room heating (20°C day / 19°C night).
                 icon_tap_action: *holiday_mode_toggle
 
           - type: heading
